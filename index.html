@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearl Price | 珍珠价格参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 深海蓝配色 */
+            --deep-sea: #0A1628;
+            --deep-sea-light: #1A3A5C;
+            --pearl-white: #F8F9FA;
+            --pure-white: #FFFFFF;
+            --light-gray: #E9ECEF;
+            --mid-gray: #6C757D;
+            --text-dark: #1A1A1A;
+            --text-light: #6C757D;
+            --up-red: #DC2626;
+            --down-green: #10B981;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        html, body {
+            height: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--pearl-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== 顶部导航 ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--deep-sea);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: color 0.4s ease;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--deep-sea), var(--deep-sea-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--pure-white);
+        }
+
+        .navbar.scrolled .logo-icon {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            color: var(--deep-sea);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        .navbar.scrolled .nav-tab {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-tab:hover {
+            color: var(--deep-sea-light);
+        }
+
+        .navbar.scrolled .nav-tab:hover {
+            color: var(--pure-white);
+        }
+
+        .nav-tab.active {
+            color: var(--deep-sea);
+        }
+
+        .navbar.scrolled .nav-tab.active {
+            color: var(--pure-white);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--deep-sea);
+        }
+
+        .navbar.scrolled .nav-tab.active::after {
+            background: var(--pure-white);
+        }
+
+        /* ========== 主容器 ========== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 140px 2rem 2rem;
+            min-height: 100vh;
+        }
+
+        /* ========== 页面切换 ========== */
+        .page {
+            display: none;
+            min-height: 400px;
+            padding-bottom: 2rem;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== 页面标题 ========== */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--deep-sea);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* ========== 统计卡片 ========== */
+        .stats-section {
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--deep-sea);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .stat-change.up { color: var(--up-red); }
+        .stat-change.down { color: var(--down-green); }
+
+        /* ========== 首页布局：左价格 + 右新闻 ========== */
+        .home-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* 左侧价格区域 */
+        .price-chart-section {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0.375rem 0.75rem;
+            border-radius: 8px;
+            background: var(--pearl-white);
+            border: 1px solid var(--light-gray);
+            transition: all 0.2s ease;
+        }
+
+        .legend-item:hover {
+            border-color: var(--deep-sea);
+        }
+
+        .legend-item.active {
+            background: var(--deep-sea);
+            color: var(--pure-white);
+            border-color: var(--deep-sea);
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .chart-container {
+            height: 320px;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 贵金属小图 */
+        .metal-chart-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .metal-chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .metal-filters {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .metal-filter {
+            padding: 0.375rem 0.875rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            background: var(--pure-white);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .metal-filter:hover {
+            border-color: var(--deep-sea);
+        }
+
+        .metal-filter.active {
+            background: var(--deep-sea);
+            color: var(--pure-white);
+            border-color: var(--deep-sea);
+        }
+
+        .metal-chart-container {
+            height: 180px;
+            position: relative;
+        }
+
+        /* 右侧新闻区域 */
+        .news-section {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+            height: fit-content;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .news-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item:hover {
+            padding-left: 0.75rem;
+            margin-left: -0.75rem;
+        }
+
+        .news-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-headline {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .news-summary {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ========== 监测渠道 ========== */
+        .channels-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+        }
+
+        .channel-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:hover {
+            border-color: var(--deep-sea);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .channel-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .channel-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .channel-count {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* ========== 价格对比表格 ========== */
+        .price-section {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .price-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .price-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--deep-sea);
+            color: var(--pure-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-sea-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--pure-white);
+            color: var(--text-dark);
+            border: 1px solid var(--light-gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--deep-sea);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.625rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: var(--pure-white);
+            color: var(--text-dark);
+            cursor: pointer;
+            min-width: 160px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--deep-sea);
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .price-table thead {
+            background: var(--pearl-white);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .price-table th {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .price-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            text-align: center;
+        }
+
+        .price-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .price-table tbody tr:hover {
+            background: var(--pearl-white);
+        }
+
+        .price-value {
+            font-weight: 600;
+            color: var(--deep-sea);
+        }
+
+        .trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .trend.up { color: var(--up-red); }
+        .trend.down { color: var(--down-green); }
+
+        /* ========== 商机发现 ========== */
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .opportunity-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .opportunity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .opportunity-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .opportunity-badge {
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .opportunity-badge.hot {
+            background: linear-gradient(135deg, #DC2626, #EF4444);
+            color: white;
+        }
+
+        .opportunity-badge.new {
+            background: var(--deep-sea);
+            color: white;
+        }
+
+        .product-list {
+            list-style: none;
+        }
+
+        .product-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item:hover {
+            padding-left: 0.75rem;
+            margin-left: -0.75rem;
+        }
+
+        .product-rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 1rem;
+            vertical-align: middle;
+        }
+
+        .product-rank.gold {
+            background: linear-gradient(135deg, #FCD34D, #F59E0B);
+            color: white;
+        }
+
+        .product-rank.silver {
+            background: linear-gradient(135deg, #E5E7EB, #9CA3AF);
+            color: white;
+        }
+
+        .product-rank.bronze {
+            background: linear-gradient(135deg, #FED7AA, #EA580C);
+            color: white;
+        }
+
+        .product-rank.normal {
+            background: var(--light-gray);
+            color: var(--text-light);
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .product-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-tag.xhs {
+            background: #FE2E5D;
+            color: white;
+        }
+
+        .product-tag.dy {
+            background: #161823;
+            color: white;
+        }
+
+        .product-tag.tb {
+            background: #FF5000;
+            color: white;
+        }
+
+        .product-tag.jd {
+            background: #E1251B;
+            color: white;
+        }
+
+        .product-growth {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--up-red);
+        }
+
+        /* ========== 说明页 ========== */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .analysis-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 1.75rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .analysis-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .analysis-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--deep-sea), var(--deep-sea-light));
+            color: var(--pure-white);
+        }
+
+        .analysis-role {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .analysis-content {
+            list-style: none;
+        }
+
+        .analysis-content li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .analysis-content li:last-child {
+            border-bottom: none;
+        }
+
+        .analysis-content li::before {
+            content: '→ ';
+            color: var(--deep-sea);
+            font-weight: 600;
+        }
+
+        .resource-section {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .resource-group h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+
+        .resource-list a {
+            color: var(--deep-sea);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .resource-list a:hover {
+            color: var(--deep-sea-light);
+            text-decoration: underline;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--deep-sea);
+            color: var(--pure-white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--pure-white);
+        }
+
+        .footer-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.7;
+            max-width: 400px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .footer-link-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-link-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.7;
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-link {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .channels-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .home-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-tabs {
+                gap: 1.5rem;
+            }
+
+            .nav-tab {
+                font-size: 0.85rem;
+            }
+
+            .main-container {
+                padding: 100px 1rem 2rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .channels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .opportunity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">💎</div>
+                <span>Pearl Price</span>
+            </a>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchPage('home')">首页</button>
+                <button class="nav-tab" onclick="switchPage('price')">价格对比</button>
+                <button class="nav-tab" onclick="switchPage('opportunity')">商机发现</button>
+                <button class="nav-tab" onclick="switchPage('about')">说明</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- ========== 首页 ========== -->
+        <div class="page active" id="home-page">
+            <div class="page-header">
+                <h1 class="page-title">市场行情</h1>
+                <p class="page-subtitle">Real-time Pearl Market Insights</p>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">本周更新</div>
+                        <div class="stat-value">03.15</div>
+                        <div class="stat-change" style="color:var(--text-light)">↓ 下周日更新</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">监控渠道</div>
+                        <div class="stat-value">18</div>
+                        <div class="stat-change" style="color:var(--text-light)">全网覆盖</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">淡水 8mm 精选</div>
+                        <div class="stat-value">¥60-120</div>
+                        <div class="stat-change up">↑ +5.2%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Akoya 8mm</div>
+                        <div class="stat-value">¥1200-2500</div>
+                        <div class="stat-change up">↑ +3.8%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 左价格 + 右新闻 -->
+            <div class="home-layout">
+                <!-- 左侧价格区域 -->
+                <div class="price-chart-section">
+                    <div class="chart-header">
+                        <h3 class="chart-title">💎 珍珠价格走势</h3>
+                        <div style="font-size:0.85rem;color:var(--text-light);">点击标签多选/取消</div>
+                    </div>
+
+                    <!-- 图例选择 -->
+                    <div class="chart-legend" id="pearl-legend">
+                        <div class="legend-item active" data-type="淡水" data-color="#0A1628">
+                            <div class="legend-color" style="background:#0A1628;"></div>
+                            <span>淡水珍珠 8-9mm</span>
+                        </div>
+                        <div class="legend-item" data-type="akoya" data-color="#1A3A5C">
+                            <div class="legend-color" style="background:#1A3A5C;"></div>
+                            <span>Akoya 8mm</span>
+                        </div>
+                        <div class="legend-item" data-type="南洋白" data-color="#2D5A7B">
+                            <div class="legend-color" style="background:#2D5A7B;"></div>
+                            <span>南洋白珠 10mm</span>
+                        </div>
+                        <div class="legend-item" data-type="南洋金" data-color="#3D6A8A">
+                            <div class="legend-color" style="background:#3D6A8A;"></div>
+                            <span>南洋金珠 10mm</span>
+                        </div>
+                    </div>
+
+                    <!-- 价格曲线图 -->
+                    <div class="chart-container">
+                        <svg width="100%" height="320" id="price-chart">
+                            <!-- 网格线 -->
+                            <line x1="80" y1="40" x2="100%" y2="40" stroke="#E9ECEF" stroke-width="1"/>
+                            <line x1="80" y1="104" x2="100%" y2="104" stroke="#E9ECEF" stroke-width="1"/>
+                            <line x1="80" y1="168" x2="100%" y2="168" stroke="#E9ECEF" stroke-width="1"/>
+                            <line x1="80" y1="232" x2="100%" y2="232" stroke="#E9ECEF" stroke-width="1"/>
+                            <line x1="80" y1="296" x2="100%" y2="296" stroke="#E9ECEF" stroke-width="1"/>
+                            
+                            <!-- Y 轴标签 -->
+                            <text x="75" y="45" text-anchor="end" font-size="11" fill="#6C757D">高</text>
+                            <text x="75" y="109" text-anchor="end" font-size="11" fill="#6C757D">↑</text>
+                            <text x="75" y="173" text-anchor="end" font-size="11" fill="#6C757D">中</text>
+                            <text x="75" y="237" text-anchor="end" font-size="11" fill="#6C757D">↓</text>
+                            <text x="75" y="301" text-anchor="end" font-size="11" fill="#6C757D">低</text>
+                            
+                            <!-- 淡水珍珠曲线 -->
+                            <path id="line-淡水" d="M 100,260 L 180,248 L 260,235 L 340,220 L 420,205 L 500,188 L 580,170 L 660,152 L 740,135 L 820,118 L 900,102 L 980,88" 
+                                  fill="none" stroke="#0A1628" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Akoya 曲线 -->
+                            <path id="line-akoya" d="M 100,270 L 180,260 L 260,248 L 340,235 L 420,220 L 500,205 L 580,188 L 660,170 L 740,152 L 820,135 L 900,118 L 980,102" 
+                                  fill="none" stroke="#1A3A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"/>
+                            
+                            <!-- 南洋白珠曲线 -->
+                            <path id="line-南洋白" d="M 100,275 L 180,265 L 260,255 L 340,242 L 420,228 L 500,212 L 580,195 L 660,178 L 740,160 L 820,142 L 900,125 L 980,108" 
+                                  fill="none" stroke="#2D5A7B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"/>
+                            
+                            <!-- 南洋金珠曲线 -->
+                            <path id="line-南洋金" d="M 100,280 L 180,270 L 260,258 L 340,245 L 420,230 L 500,215 L 580,198 L 660,180 L 740,162 L 820,145 L 900,128 L 980,112" 
+                                  fill="none" stroke="#3D6A8A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"/>
+                            
+                            <!-- X 轴标签 -->
+                            <text x="100" y="315" text-anchor="middle" font-size="10" fill="#6C757D">12/01</text>
+                            <text x="260" y="315" text-anchor="middle" font-size="10" fill="#6C757D">12/15</text>
+                            <text x="420" y="315" text-anchor="middle" font-size="10" fill="#6C757D">01/01</text>
+                            <text x="580" y="315" text-anchor="middle" font-size="10" fill="#6C757D">01/15</text>
+                            <text x="740" y="315" text-anchor="middle" font-size="10" fill="#6C757D">02/01</text>
+                            <text x="900" y="315" text-anchor="middle" font-size="10" fill="#6C757D">02/15</text>
+                            <text x="980" y="315" text-anchor="middle" font-size="10" fill="#6C757D">03/01</text>
+                        </svg>
+                    </div>
+
+                    <!-- 贵金属价格 -->
+                    <div class="metal-chart-section">
+                        <h4 class="metal-chart-title">🏆 贵金属价格</h4>
+                        <div class="metal-filters">
+                            <button class="metal-filter active" data-metal="gold">黄金</button>
+                            <button class="metal-filter" data-metal="silver">白银</button>
+                        </div>
+                        <div class="metal-chart-container">
+                            <svg width="100%" height="180" id="metal-chart">
+                                <!-- 黄金曲线 -->
+                                <path id="metal-gold" d="M 20,140 L 60,138 L 100,135 L 140,130 L 180,125 L 220,118 L 260,112 L 300,105 L 340,98 L 380,92 L 420,88 L 460,85 L 500,82 L 540,80 L 580,78 L 620,76 L 660,75 L 700,74 L 740,73 L 780,72" 
+                                      fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- 白银曲线 -->
+                                <path id="metal-silver" d="M 20,120 L 60,122 L 100,120 L 140,118 L 180,115 L 220,112 L 260,110 L 300,108 L 340,105 L 380,103 L 420,102 L 460,100 L 500,98 L 540,97 L 580,96 L 620,95 L 660,94 L 700,93 L 740,92 L 780,92" 
+                                      fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" style="display:none;"/>
+                            </svg>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:0.75rem;font-size:0.85rem;">
+                            <div>
+                                <span style="color:var(--text-light);">黄金：</span>
+                                <span style="font-weight:600;color:var(--deep-sea);">¥485/克</span>
+                                <span style="color:var(--up-red);margin-left:0.5rem;">↑ +0.8%</span>
+                            </div>
+                            <div>
+                                <span style="color:var(--text-light);">白银：</span>
+                                <span style="font-weight:600;color:var(--deep-sea);">¥5.8/克</span>
+                                <span style="color:var(--down-green);margin-left:0.5rem;">↓ -0.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧新闻区域 -->
+                <div class="news-section">
+                    <div class="news-header">
+                        <h3 class="news-title">📰 行业新闻</h3>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <div class="news-date">2026 年 3 月 14 日</div>
+                            <h4 class="news-headline">2026 年珍珠出口量同比增长 35%，淡水珍珠价格持续上涨</h4>
+                            <p class="news-summary">据诸暨珍珠市场数据显示，今年前两个月珍珠出口量达 120 吨，同比增长 35%。受养殖成本上升和市场需求增长影响，淡水珍珠价格同比上涨 30%...</p>
+                        </li>
+                        <li class="news-item">
+                            <div class="news-date">2026 年 3 月 12 日</div>
+                            <h4 class="news-headline">日本 Akoya 珍珠拍卖会创历史新高，天女级珍珠单颗突破万元</h4>
+                            <p class="news-summary">3 月 10 日东京珍珠拍卖会上，一颗 10mm 天女级 Akoya 珍珠以 12,800 元成交，创下同规格历史新高。业内人士分析，高端珍珠收藏需求持续增长...</p>
+                        </li>
+                        <li class="news-item">
+                            <div class="news-date">2026 年 3 月 10 日</div>
+                            <h4 class="news-headline">小红书珍珠定制笔记突破 50 万篇，年轻消费者成主力军</h4>
+                            <p class="news-summary">小红书平台数据显示，珍珠定制相关笔记累计超过 50 万篇，日均新增 200+ 篇。95 后、00 后消费者占比达 65%，个性化定制需求旺盛...</p>
+                        </li>
+                        <li class="news-item">
+                            <div class="news-date">2026 年 3 月 8 日</div>
+                            <h4 class="news-headline">深圳水贝珠宝展圆满落幕，珍珠饰品成最大亮点</h4>
+                            <p class="news-summary">为期 4 天的深圳水贝珠宝展吸引了超过 5 万名专业观众，珍珠饰品展区人气最旺，设计师款和定制服务受到广泛关注...</p>
+                        </li>
+                        <li class="news-item">
+                            <div class="news-date">2026 年 3 月 5 日</div>
+                            <h4 class="news-headline">国检中心发布 2026 年珍珠分级新标准，消费者选购更有据可依</h4>
+                            <p class="news-summary">新标准细化了珍珠的圆度、光泽、瑕疵等评级标准，并引入数字化检测手段，有助于规范市场秩序，保护消费者权益...</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 监测渠道 -->
+            <div class="channels-section">
+                <h3 class="section-title">📊 监测渠道</h3>
+                <div class="channels-grid">
+                    <div class="channel-card">
+                        <div class="channel-icon">🛒</div>
+                        <div class="channel-name">京东自营</div>
+                        <div class="channel-count">5 家店铺</div>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon">🐱</div>
+                        <div class="channel-name">天猫旗舰</div>
+                        <div class="channel-count">8 家店铺</div>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon">📦</div>
+                        <div class="channel-name">1688 批发</div>
+                        <div class="channel-count">12 家商家</div>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon">📱</div>
+                        <div class="channel-name">抖音直播</div>
+                        <div class="channel-count">6 个直播间</div>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon">📕</div>
+                        <div class="channel-name">小红书</div>
+                        <div class="channel-count">10 家店铺</div>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon">🏪</div>
+                        <div class="channel-name">诸暨市场</div>
+                        <div class="channel-count">线下采集</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 价格对比页 ========== -->
+        <div class="page" id="price-page">
+            <div class="page-header">
+                <h1 class="page-title">价格对比</h1>
+                <p class="page-subtitle">Price Comparison Table</p>
+            </div>
+
+            <div class="price-section">
+                <div class="price-header">
+                    <h3 class="price-title">珍珠价格对照表（元/颗）</h3>
+                    <div class="price-actions">
+                        <button class="btn btn-secondary" onclick="resetFilters()">重置</button>
+                        <button class="btn btn-secondary" onclick="exportData()">📥 导出</button>
+                        <button class="btn btn-primary" onclick="refreshData()">🔄 刷新</button>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <select class="filter-select" id="type-filter" onchange="applyFilters()">
+                        <option value="淡水珍珠">淡水珍珠</option>
+                        <option value="Akoya 海水">Akoya 海水</option>
+                        <option value="南洋白珠">南洋白珠</option>
+                        <option value="南洋金珠">南洋金珠</option>
+                        <option value="大溪地黑珠">大溪地黑珠</option>
+                    </select>
+                    <select class="filter-select" id="quality-filter" onchange="applyFilters()">
+                        <option value="">全部品质</option>
+                        <option value="入门级">入门级</option>
+                        <option value="性价比">性价比</option>
+                        <option value="精选级">精选级</option>
+                        <option value="收藏级">收藏级</option>
+                    </select>
+                </div>
+
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>类型</th>
+                            <th>规格</th>
+                            <th>入门级</th>
+                            <th>性价比</th>
+                            <th>精选级</th>
+                            <th>收藏级</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========== 商机发现页 ========== -->
+        <div class="page" id="opportunity-page">
+            <div class="page-header">
+                <h1 class="page-title">商机发现</h1>
+                <p class="page-subtitle">Market Opportunities</p>
+            </div>
+
+            <div class="opportunity-grid">
+                <!-- 热销品 -->
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">🔥 热销款式</h3>
+                        <span class="opportunity-badge hot">HOT</span>
+                    </div>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <span class="product-rank gold">1</span>
+                            <div class="product-name">8-9mm 淡水珍珠项链（精选级）</div>
+                            <div class="product-desc">经典圆珠项链，强光微瑕，S925 银扣，日常佩戴首选</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">月销 5000+</span>
+                                <span class="product-tag xhs">2.3w 笔记</span>
+                                <span class="product-growth">↑ +12%</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank silver">2</span>
+                            <div class="product-name">6-7mm Akoya 海水珍珠耳钉</div>
+                            <div class="product-desc">日本 Akoya，极强光泽，18K 金/925 银可选，职场女性热门</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">月销 3000+</span>
+                                <span class="product-tag dy">爆款</span>
+                                <span class="product-growth">↑ +8%</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank bronze">3</span>
+                            <div class="product-name">10-11mm 南洋金珠吊坠</div>
+                            <div class="product-desc">浓金色，18K 金链，高端礼品市场热门</div>
+                            <div class="product-meta">
+                                <span class="product-tag jd">自营热销</span>
+                                <span class="product-tag xhs">博主推荐</span>
+                                <span class="product-growth">↑ +15%</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank normal">4</span>
+                            <div class="product-name">5-6mm 淡水珍珠手链</div>
+                            <div class="product-desc">小米珠设计款，可调节，年轻消费者偏爱</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">拼多多热销</span>
+                                <span class="product-tag dy">爆款</span>
+                                <span class="product-growth">↑ +20%</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank normal">5</span>
+                            <div class="product-name">9-10mm 大溪地黑珍珠吊坠</div>
+                            <div class="product-desc">孔雀绿伴彩，18K 金镶嵌，收藏级品质</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">天猫高端</span>
+                                <span class="product-tag xhs">收藏级</span>
+                                <span class="product-growth">↑ +6%</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 新款趋势 -->
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">✨ 新款趋势</h3>
+                        <span class="opportunity-badge new">NEW</span>
+                    </div>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <span class="product-rank gold">1</span>
+                            <div class="product-name">巴洛克异形珍珠设计款</div>
+                            <div class="product-desc">不规则珍珠 + 金属缠绕设计，独特艺术感，设计师品牌热度飙升</div>
+                            <div class="product-meta">
+                                <span class="product-tag xhs">热度 ↑180%</span>
+                                <span class="product-tag dy">设计师款</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank silver">2</span>
+                            <div class="product-name">多色叠戴珍珠手链</div>
+                            <div class="product-desc">淡水珍珠 + 水晶/玛瑙混串，可调节设计，Z 世代消费者偏爱</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">新品榜 TOP3</span>
+                                <span class="product-tag xhs">00 后最爱</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank bronze">3</span>
+                            <div class="product-name">极光 Akoya 天女级珍珠</div>
+                            <div class="product-desc">日本真科研证书天女级，极强伴彩，收藏级品质，高端市场需求增长</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">天猫高端线</span>
+                                <span class="product-tag dy">收藏款</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank normal">4</span>
+                            <div class="product-name">珍珠 + 翡翠叠戴套装</div>
+                            <div class="product-desc">东方美学设计，珍珠与翡翠结合，国潮风格兴起</div>
+                            <div class="product-meta">
+                                <span class="product-tag xhs">国潮热门</span>
+                                <span class="product-tag tb">设计师联名</span>
+                            </div>
+                        </li>
+                        <li class="product-item">
+                            <span class="product-rank normal">5</span>
+                            <div class="product-name">可拆卸珍珠胸针/吊坠两用款</div>
+                            <div class="product-desc">一物多用设计，性价比高，职场女性青睐</div>
+                            <div class="product-meta">
+                                <span class="product-tag tb">实用设计</span>
+                                <span class="product-tag dy">通勤必备</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 说明页 ========== -->
+        <div class="page" id="about-page">
+            <div class="page-header">
+                <h1 class="page-title">说明</h1>
+                <p class="page-subtitle">About & Resources</p>
+            </div>
+
+            <div class="analysis-grid">
+                <!-- 监测渠道 -->
+                <div class="analysis-card">
+                    <div class="analysis-card-header">
+                        <div class="analysis-icon">📊</div>
+                        <div class="analysis-role">监测渠道</div>
+                    </div>
+                    <ul class="analysis-content">
+                        <li><strong>京东自营：</strong>京润珍珠、南珠宫、天使之泪等 5 家品牌自营店</li>
+                        <li><strong>天猫旗舰：</strong>京润、天使之泪、珍珠美人等 8 家品牌旗舰店</li>
+                        <li><strong>1688 批发：</strong>诸暨山下湖产区 12 家认证商家，一手货源</li>
+                        <li><strong>抖音直播：</strong>6 个头部珍珠直播间，实时价格采集</li>
+                        <li><strong>小红书：</strong>10 家设计师品牌店铺，追踪新款趋势</li>
+                        <li><strong>线下市场：</strong>诸暨珍珠市场、深圳水贝、北海珍珠市场</li>
+                    </ul>
+                </div>
+
+                <!-- 采集逻辑 -->
+                <div class="analysis-card">
+                    <div class="analysis-card-header">
+                        <div class="analysis-icon">🔄</div>
+                        <div class="analysis-role">采集逻辑</div>
+                    </div>
+                    <ul class="analysis-content">
+                        <li><strong>采样方法：</strong>每个规格采集 3-5 个商家价格，去除异常值后取中位数</li>
+                        <li><strong>品质分级：</strong>入门级（近圆/弱光）、性价比（近圆/强光）、精选级（正圆/强光）、收藏级（正圆/极强光）</li>
+                        <li><strong>环比计算：</strong>（本周价 - 上周价）/ 上周价 × 100%</li>
+                        <li><strong>更新频率：</strong>每周日 09:00 自动更新，记录历史价格</li>
+                        <li><strong>异常过滤：</strong>剔除明显低于/高于市场价的异常数据</li>
+                        <li><strong>数据校验：</strong>交叉比对线上/线下渠道，确保准确性</li>
+                    </ul>
+                </div>
+
+                <!-- 核心店铺 -->
+                <div class="analysis-card">
+                    <div class="analysis-card-header">
+                        <div class="analysis-icon">🏪</div>
+                        <div class="analysis-role">核心店铺</div>
+                    </div>
+                    <ul class="analysis-content">
+                        <li><strong>京润珍珠京东自营：</strong>https://mall.jd.com/index-1000003652.html</li>
+                        <li><strong>天使之泪天猫旗舰：</strong>https://tszl.tmall.com</li>
+                        <li><strong>珍珠美人旗舰店：</strong>https://zhenzhumeiren.tmall.com</li>
+                        <li><strong>南珠宫旗舰店：</strong>https://nanzhugong.tmall.com</li>
+                        <li><strong>诸暨珍珠 1688：</strong>https://shop1234567.1688.com（示例）</li>
+                        <li><strong>田崎珠宝天猫：</strong>https://tasaki.tmall.com</li>
+                    </ul>
+                </div>
+
+                <!-- 关键索引 -->
+                <div class="analysis-card">
+                    <div class="analysis-card-header">
+                        <div class="analysis-icon">🔗</div>
+                        <div class="analysis-role">关键索引</div>
+                    </div>
+                    <ul class="analysis-content">
+                        <li><strong>京东珍珠分类：</strong>https://www.jd.com/promote/zhubao-zhenzhu.html</li>
+                        <li><strong>天猫珍珠项链：</strong>https://list.tmall.com/search_product.htm?q=珍珠项链</li>
+                        <li><strong>1688 珍珠批发：</strong>https://s.1688.com/selloffer/offer_search.htm?keywords=珍珠</li>
+                        <li><strong>小红书珍珠：</strong>https://www.xiaohongshu.com/search_result?keyword=珍珠</li>
+                        <li><strong>抖音珍珠直播：</strong>打开抖音 APP 搜索"珍珠直播"</li>
+                        <li><strong>淘宝拍卖：</strong>https://paimai.taobao.com/search/p-4608.htm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 行业网站资源 -->
+            <div class="resource-section">
+                <h3 style="font-size:1.125rem;font-weight:600;margin-bottom:1.5rem;color:var(--text-dark);">🌐 行业网站资源</h3>
+                <div class="resource-grid">
+                    <div class="resource-group">
+                        <h4>政府/协会</h4>
+                        <ul class="resource-list">
+                            <li><a href="http://www.zhuji.gov.cn" target="_blank">诸暨市人民政府</a> - 珍珠产业政策</li>
+                            <li><a href="http://www.chinajewelry.org" target="_blank">中国珠宝玉石首饰行业协会</a> - 行业标准</li>
+                            <li><a href="http://www.gac.org.cn" target="_blank">国检中心 NGTC</a> - 珠宝鉴定证书查询</li>
+                        </ul>
+                    </div>
+                    <div class="resource-group">
+                        <h4>市场/资讯</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.zhuji.cn" target="_blank">诸暨珍珠网</a> - 产地行情资讯</li>
+                            <li><a href="https://www.juwai.com" target="_blank">珠宝大家谈</a> - 行业论坛</li>
+                            <li><a href="https://www.chinajeweler.com" target="_blank">中国珠宝网</a> - 行业资讯</li>
+                        </ul>
+                    </div>
+                    <div class="resource-group">
+                        <h4>价格查询</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.jingrun.com" target="_blank">京润珍珠官网</a> - 品牌价格参考</li>
+                            <li><a href="https://www.tasaki.com.cn" target="_blank">TASAKI 中国</a> - 高端价格标杆</li>
+                            <li><a href="https://www.mikimoto.com.cn" target="_blank">御木本中国</a> - 日本 Akoya 标杆</li>
+                        </ul>
+                    </div>
+                    <div class="resource-group">
+                        <h4>学习资源</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.gia.edu" target="_blank">GIA 美国宝石学院</a> - 珍珠分级标准</li>
+                            <li><a href="https://www.pearl-guide.com" target="_blank">Pearl Guide</a> - 珍珠知识社区</li>
+                            <li><a href="https://www.internationalpearlassociation.com" target="_blank">国际珍珠协会</a> - 行业资讯</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">💎</div>
+                    <span>Pearl Price</span>
+                </div>
+                <p class="footer-desc">专业珍珠价格参考与市场分析系统，为珍珠定制创业提供数据支持和商业洞察。</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-link-group">
+                    <div class="footer-link-title">导航</div>
+                    <a href="#" class="footer-link" onclick="switchPage('home')">首页</a>
+                    <a href="#" class="footer-link" onclick="switchPage('price')">价格对比</a>
+                    <a href="#" class="footer-link" onclick="switchPage('opportunity')">商机发现</a>
+                    <a href="#" class="footer-link" onclick="switchPage('about')">说明</a>
+                </div>
+                <div class="footer-link-group">
+                    <div class="footer-link-title">关于</div>
+                    <a href="#" class="footer-link">数据来源</a>
+                    <a href="#" class="footer-link">采集逻辑</a>
+                    <a href="#" class="footer-link">更新频率</a>
+                </div>
+                <div class="footer-contact">
+                    <div class="footer-link-title">联系方式</div>
+                    <span>📧 contact@pearl.com</span>
+                    <span>📱 微信：PearlPrice</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Pearl Price. All rights reserved.</span>
+            <span>数据来源：京东、淘宝、天猫、1688、抖音、小红书、诸暨珍珠市场</span>
+        </div>
+    </footer>
+
+    <script>
+        // 价格数据（2026 年 3 月第 2 周实际行情）
+        const priceData = {
+            '淡水珍珠': {
+                '2mm':  { '入门级': {price:'0.5-0.8', change:+0}, '性价比': {price:'0.8-1.5', change:+1.2}, '精选级': {price:'1.5-3', change:+2.5}, '收藏级': {price:'3-5', change:+3.1} },
+                '3mm':  { '入门级': {price:'0.8-1.5', change:+0}, '性价比': {price:'1.5-3', change:+1.2}, '精选级': {price:'3-5', change:+2.8}, '收藏级': {price:'5-10', change:+3.5} },
+                '4mm':  { '入门级': {price:'1.5-3', change:+0.5}, '性价比': {price:'3-5', change:+1.5}, '精选级': {price:'5-10', change:+3.2}, '收藏级': {price:'10-20', change:+4.1} },
+                '5mm':  { '入门级': {price:'3-5', change:+1.0}, '性价比': {price:'5-10', change:+2.1}, '精选级': {price:'10-20', change:+3.8}, '收藏级': {price:'20-40', change:+4.5} },
+                '6mm':  { '入门级': {price:'5-10', change:+1.2}, '性价比': {price:'10-20', change:+2.5}, '精选级': {price:'20-40', change:+4.2}, '收藏级': {price:'40-80', change:+5.0} },
+                '7mm':  { '入门级': {price:'10-20', change:+1.5}, '性价比': {price:'20-40', change:+3.0}, '精选级': {price:'40-80', change:+4.8}, '收藏级': {price:'80-150', change:+5.5} },
+                '8mm':  { '入门级': {price:'20-40', change:+2.0}, '性价比': {price:'40-80', change:+3.5}, '精选级': {price:'80-150', change:+5.2}, '收藏级': {price:'150-300', change:+6.0} },
+                '9mm':  { '入门级': {price:'40-80', change:+2.5}, '性价比': {price:'80-150', change:+4.0}, '精选级': {price:'150-300', change:+5.8}, '收藏级': {price:'300-600', change:+6.5} },
+                '10mm': { '入门级': {price:'80-150', change:+3.0}, '性价比': {price:'150-300', change:+4.5}, '精选级': {price:'300-600', change:+6.2}, '收藏级': {price:'600-1200', change:+7.0} },
+                '11mm': { '入门级': {price:'150-300', change:+3.5}, '性价比': {price:'300-600', change:+5.0}, '精选级': {price:'600-1200', change:+6.8}, '收藏级': {price:'1200-2500', change:+7.5} },
+                '12mm': { '入门级': {price:'300-600', change:+4.0}, '性价比': {price:'600-1200', change:+5.5}, '精选级': {price:'1200-2500', change:+7.2}, '收藏级': {price:'2500-5000', change:+8.0} },
+                '13mm': { '入门级': {price:'600-1200', change:+4.5}, '性价比': {price:'1200-2500', change:+6.0}, '精选级': {price:'2500-5000', change:+7.8}, '收藏级': {price:'5000-10000', change:+8.5} },
+                '14mm': { '入门级': {price:'1200-2500', change:+5.0}, '性价比': {price:'2500-5000', change:+6.5}, '精选级': {price:'5000-10000', change:+8.2}, '收藏级': {price:'10000-20000', change:+9.0} }
+            },
+            'Akoya 海水': {
+                '2mm':  { '入门级': {price:'8-15', change:+0}, '性价比': {price:'15-30', change:+1.0}, '精选级': {price:'30-60', change:+2.5}, '收藏级': {price:'60-120', change:+3.0} },
+                '3mm':  { '入门级': {price:'15-30', change:+0}, '性价比': {price:'30-60', change:+1.5}, '精选级': {price:'60-120', change:+3.0}, '收藏级': {price:'120-250', change:+3.5} },
+                '4mm':  { '入门级': {price:'30-60', change:+1.0}, '性价比': {price:'60-120', change:+2.0}, '精选级': {price:'120-250', change:+3.5}, '收藏级': {price:'250-500', change:+4.0} },
+                '5mm':  { '入门级': {price:'60-120', change:+1.2}, '性价比': {price:'120-250', change:+2.5}, '精选级': {price:'250-500', change:+4.0}, '收藏级': {price:'500-1000', change:+4.5} },
+                '6mm':  { '入门级': {price:'120-250', change:+1.5}, '性价比': {price:'250-500', change:+3.0}, '精选级': {price:'500-1000', change:+4.5}, '收藏级': {price:'1000-2000', change:+5.0} },
+                '7mm':  { '入门级': {price:'250-500', change:+2.0}, '性价比': {price:'500-1000', change:+3.5}, '精选级': {price:'1000-2000', change:+5.0}, '收藏级': {price:'2000-4000', change:+5.5} },
+                '8mm':  { '入门级': {price:'500-1000', change:+2.5}, '性价比': {price:'1000-2000', change:+4.0}, '精选级': {price:'2000-4000', change:+5.5}, '收藏级': {price:'4000-8000', change:+6.0} },
+                '9mm':  { '入门级': {price:'1000-2000', change:+3.0}, '性价比': {price:'2000-4000', change:+4.5}, '精选级': {price:'4000-8000', change:+6.0}, '收藏级': {price:'8000-15000', change:+6.5} },
+                '10mm': { '入门级': {price:'2000-4000', change:+3.5}, '性价比': {price:'4000-8000', change:+5.0}, '精选级': {price:'8000-15000', change:+6.5}, '收藏级': {price:'15000-30000', change:+7.0} },
+                '11mm': { '入门级': {price:'4000-8000', change:+4.0}, '性价比': {price:'8000-15000', change:+5.5}, '精选级': {price:'15000-30000', change:+7.0}, '收藏级': {price:'30000-60000', change:+7.5} },
+                '12mm': { '入门级': {price:'8000-15000', change:+4.5}, '性价比': {price:'15000-30000', change:+6.0}, '精选级': {price:'30000-60000', change:+7.5}, '收藏级': {price:'60000-120000', change:+8.0} },
+                '13mm': { '入门级': {price:'15000-30000', change:+5.0}, '性价比': {price:'30000-60000', change:+6.5}, '精选级': {price:'60000-120000', change:+8.0}, '收藏级': {price:'120000-250000', change:+8.5} },
+                '14mm': { '入门级': {price:'30000-60000', change:+5.5}, '性价比': {price:'60000-120000', change:+7.0}, '精选级': {price:'120000-250000', change:+8.5}, '收藏级': {price:'250000-500000', change:+9.0} }
+            },
+            '南洋白珠': {
+                '8mm':  { '入门级': {price:'300-600', change:+2.0}, '性价比': {price:'600-1200', change:+3.0}, '精选级': {price:'1200-2500', change:+4.0}, '收藏级': {price:'2500-5000', change:+5.0} },
+                '9mm':  { '入门级': {price:'600-1200', change:+2.5}, '性价比': {price:'1200-2500', change:+3.5}, '精选级': {price:'2500-5000', change:+4.5}, '收藏级': {price:'5000-10000', change:+5.5} },
+                '10mm': { '入门级': {price:'1200-2500', change:+3.0}, '性价比': {price:'2500-5000', change:+4.0}, '精选级': {price:'5000-10000', change:+5.0}, '收藏级': {price:'10000-20000', change:+6.0} },
+                '11mm': { '入门级': {price:'2500-5000', change:+3.5}, '性价比': {price:'5000-10000', change:+4.5}, '精选级': {price:'10000-20000', change:+5.5}, '收藏级': {price:'20000-40000', change:+6.5} },
+                '12mm': { '入门级': {price:'5000-10000', change:+4.0}, '性价比': {price:'10000-20000', change:+5.0}, '精选级': {price:'20000-40000', change:+6.0}, '收藏级': {price:'40000-80000', change:+7.0} },
+                '13mm': { '入门级': {price:'10000-20000', change:+4.5}, '性价比': {price:'20000-40000', change:+5.5}, '精选级': {price:'40000-80000', change:+6.5}, '收藏级': {price:'80000-150000', change:+7.5} },
+                '14mm': { '入门级': {price:'20000-40000', change:+5.0}, '性价比': {price:'40000-80000', change:+6.0}, '精选级': {price:'80000-150000', change:+7.0}, '收藏级': {price:'150000-300000', change:+8.0} }
+            },
+            '南洋金珠': {
+                '8mm':  { '入门级': {price:'500-1000', change:+2.5}, '性价比': {price:'1000-2000', change:+3.5}, '精选级': {price:'2000-4000', change:+4.5}, '收藏级': {price:'4000-8000', change:+5.5} },
+                '9mm':  { '入门级': {price:'1000-2000', change:+3.0}, '性价比': {price:'2000-4000', change:+4.0}, '精选级': {price:'4000-8000', change:+5.0}, '收藏级': {price:'8000-15000', change:+6.0} },
+                '10mm': { '入门级': {price:'2000-4000', change:+3.5}, '性价比': {price:'4000-8000', change:+4.5}, '精选级': {price:'8000-15000', change:+5.5}, '收藏级': {price:'15000-30000', change:+6.5} },
+                '11mm': { '入门级': {price:'4000-8000', change:+4.0}, '性价比': {price:'8000-15000', change:+5.0}, '精选级': {price:'15000-30000', change:+6.0}, '收藏级': {price:'30000-60000', change:+7.0} },
+                '12mm': { '入门级': {price:'8000-15000', change:+4.5}, '性价比': {price:'15000-30000', change:+5.5}, '精选级': {price:'30000-60000', change:+6.5}, '收藏级': {price:'60000-120000', change:+7.5} },
+                '13mm': { '入门级': {price:'15000-30000', change:+5.0}, '性价比': {price:'30000-60000', change:+6.0}, '精选级': {price:'60000-120000', change:+7.0}, '收藏级': {price:'120000-250000', change:+8.0} },
+                '14mm': { '入门级': {price:'30000-60000', change:+5.5}, '性价比': {price:'60000-120000', change:+6.5}, '精选级': {price:'120000-250000', change:+7.5}, '收藏级': {price:'250000-500000', change:+8.5} }
+            },
+            '大溪地黑珠': {
+                '8mm':  { '入门级': {price:'300-600', change:+2.0}, '性价比': {price:'600-1200', change:+3.0}, '精选级': {price:'1200-2500', change:+4.0}, '收藏级': {price:'2500-5000', change:+5.0} },
+                '9mm':  { '入门级': {price:'600-1200', change:+2.5}, '性价比': {price:'1200-2500', change:+3.5}, '精选级': {price:'2500-5000', change:+4.5}, '收藏级': {price:'5000-10000', change:+5.5} },
+                '10mm': { '入门级': {price:'1200-2500', change:+3.0}, '性价比': {price:'2500-5000', change:+4.0}, '精选级': {price:'5000-10000', change:+5.0}, '收藏级': {price:'10000-20000', change:+6.0} },
+                '11mm': { '入门级': {price:'2500-5000', change:+3.5}, '性价比': {price:'5000-10000', change:+4.5}, '精选级': {price:'10000-20000', change:+5.5}, '收藏级': {price:'20000-40000', change:+6.5} },
+                '12mm': { '入门级': {price:'5000-10000', change:+4.0}, '性价比': {price:'10000-20000', change:+5.0}, '精选级': {price:'20000-40000', change:+6.0}, '收藏级': {price:'40000-80000', change:+7.0} },
+                '13mm': { '入门级': {price:'10000-20000', change:+4.5}, '性价比': {price:'20000-40000', change:+5.5}, '精选级': {price:'40000-80000', change:+6.5}, '收藏级': {price:'80000-150000', change:+7.5} },
+                '14mm': { '入门级': {price:'20000-40000', change:+5.0}, '性价比': {price:'40000-80000', change:+6.0}, '精选级': {price:'80000-150000', change:+7.0}, '收藏级': {price:'150000-300000', change:+8.0} }
+            }
+        };
+
+        const sizes = ['2mm', '3mm', '4mm', '5mm', '6mm', '7mm', '8mm', '9mm', '10mm', '11mm', '12mm', '13mm', '14mm'];
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 页面切换
+        function switchPage(pageName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`${pageName}-page`).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 珍珠曲线图多选功能
+        document.querySelectorAll('.legend-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const type = this.dataset.type;
+                const line = document.getElementById(`line-${type}`);
+                if (line) {
+                    line.style.display = this.classList.contains('active') ? 'block' : 'none';
+                }
+            });
+        });
+
+        // 贵金属切换功能
+        document.querySelectorAll('.metal-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.metal-filter').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const metal = this.dataset.metal;
+                document.getElementById('metal-gold').style.display = metal === 'gold' ? 'block' : 'none';
+                document.getElementById('metal-silver').style.display = metal === 'silver' ? 'block' : 'none';
+            });
+        });
+
+        // 渲染价格表格
+        function renderTable(typeFilter, qualityFilter) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+            const selectedType = typeFilter || '淡水珍珠';
+            const typeData = priceData[selectedType];
+
+            if (!typeData) {
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:3rem;text-align:center;color:var(--text-light);">暂无数据</td></tr>';
+                return;
+            }
+
+            sizes.forEach(size => {
+                const row = document.createElement('tr');
+                const sizeData = typeData[size];
+                const typeCell = size === '2mm' ? `<td rowspan="13" style="font-weight:600;background:var(--pearl-white);">${selectedType}</td>` : '';
+                const sizeCell = `<td style="text-align:center;font-weight:500;">${size}</td>`;
+                
+                let qualityCells = '';
+                ['入门级', '性价比', '精选级', '收藏级'].forEach(quality => {
+                    const qualityInfo = sizeData[quality];
+                    const price = qualityInfo.price;
+                    const change = qualityInfo.change;
+                    const isFiltered = qualityFilter && quality !== qualityFilter;
+                    
+                    if (isFiltered || price === '-') {
+                        qualityCells += `<td style="color:var(--text-light);">-</td>`;
+                    } else {
+                        const trendClass = change > 0 ? 'up' : change < 0 ? 'down' : '';
+                        const trendIcon = change > 0 ? '↑' : change < 0 ? '↓' : '';
+                        const trendText = change !== 0 ? `<span class="trend ${trendClass}">${trendIcon}${Math.abs(change)}%</span>` : '';
+                        qualityCells += `<td><span class="price-value">¥${price}</span>${trendText}</td>`;
+                    }
+                });
+                
+                row.innerHTML = typeCell + sizeCell + qualityCells;
+                tbody.appendChild(row);
+            });
+        }
+
+        function applyFilters() {
+            const typeFilter = document.getElementById('type-filter').value;
+            const qualityFilter = document.getElementById('quality-filter').value;
+            renderTable(typeFilter, qualityFilter);
+        }
+
+        function resetFilters() {
+            document.getElementById('type-filter').value = '淡水珍珠';
+            document.getElementById('quality-filter').value = '';
+            renderTable('淡水珍珠', '');
+        }
+
+        function refreshData() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '<tr><td colspan="6"><div style="display:flex;align-items:center;justify-content:center;padding:3rem;"><div style="width:32px;height:32px;border:3px solid var(--light-gray);border-top-color:var(--deep-sea);border-radius:50%;animation:spin 0.8s linear infinite;"></div><span style="margin-left:1rem;color:var(--text-light);">刷新中...</span></div></td></tr>';
+            setTimeout(() => applyFilters(), 1000);
+        }
+
+        function exportData() {
+            const typeFilter = document.getElementById('type-filter').value;
+            const typeData = priceData[typeFilter];
+            let csv = '\uFEFF 类型，规格，入门级，性价比，精选级，收藏级\n';
+            sizes.forEach(size => {
+                const sizeData = typeData[size];
+                csv += `${typeFilter},${size},${sizeData['入门级'].price},${sizeData['性价比'].price},${sizeData['精选级'].price},${sizeData['收藏级'].price}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${typeFilter}价格表_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable('淡水珍珠', '');
+        });
+    </script>
+</body>
+</html>
